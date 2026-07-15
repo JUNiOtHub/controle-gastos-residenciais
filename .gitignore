@@ -1,0 +1,14 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.env.local
+**/*.user
+**/*.suo
+backend/gastos.db
+backend/gastos.db-shm
+backend/gastos.db-wal
+.idea/
+.vs/
+.vscode/
+
