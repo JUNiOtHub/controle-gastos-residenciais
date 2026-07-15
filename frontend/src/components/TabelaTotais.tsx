@@ -56,25 +56,89 @@ export function TabelaTotais({ pessoas, transacoes, onExcluir }: TabelaTotaisPro
   }
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
-      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
-        <div className="flex items-center gap-3">
-          <span className="rounded-xl bg-slate-100 p-2.5 text-slate-700">
+    <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+      <div className="flex flex-col items-start gap-4 border-b border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5">
+        <div className="flex min-w-0 items-start gap-3 sm:items-center">
+          <span className="shrink-0 rounded-xl bg-slate-100 p-2.5 text-slate-700">
             <Users size={20} aria-hidden="true" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2 className="font-semibold text-ink">Resumo por pessoa</h2>
             <p className="text-sm text-slate-500">Receitas, despesas e saldo acumulado.</p>
           </div>
         </div>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">
+        <span className="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-600">
           {pessoas.length} {pessoas.length === 1 ? 'pessoa' : 'pessoas'}
         </span>
       </div>
 
-      {erro && <p className="mx-6 mt-4 text-sm text-red-600" role="alert">{erro}</p>}
+      {erro && <p className="mx-4 mt-4 text-sm text-red-600 sm:mx-6" role="alert">{erro}</p>}
 
-      <div className="overflow-x-auto">
+      <div className="md:hidden">
+        {linhas.length === 0 ? (
+          <p className="px-4 py-10 text-center text-sm text-slate-500">
+            Nenhuma pessoa cadastrada. Use o formulÃ¡rio acima para comeÃ§ar.
+          </p>
+        ) : (
+          <div className="divide-y divide-slate-100">
+            {linhas.map(({ pessoa, receitas, despesas, saldo }) => (
+              <article className="p-4 sm:p-5" key={pessoa.id}>
+                <div className="mb-4 flex min-w-0 items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="break-words font-semibold text-ink">{pessoa.nome}</h3>
+                    <p className="text-sm text-slate-500">{pessoa.idade} anos</p>
+                  </div>
+                  <button
+                    className="shrink-0 rounded-lg p-2 text-slate-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-40"
+                    type="button"
+                    onClick={() => void excluir(pessoa)}
+                    disabled={excluindoId === pessoa.id}
+                    aria-label={`Excluir ${pessoa.nome}`}
+                    title={`Excluir ${pessoa.nome}`}
+                  >
+                    <Trash2 size={18} aria-hidden="true" />
+                  </button>
+                </div>
+                <dl className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-3 min-[380px]:gap-3">
+                  <div className="rounded-xl bg-emerald-50 px-3 py-2.5 min-[380px]:px-2.5">
+                    <dt className="text-xs font-medium text-emerald-700">Receitas</dt>
+                    <dd className="mt-0.5 break-all text-sm font-semibold text-emerald-700">{moeda.format(receitas)}</dd>
+                  </div>
+                  <div className="rounded-xl bg-red-50 px-3 py-2.5 min-[380px]:px-2.5">
+                    <dt className="text-xs font-medium text-red-600">Despesas</dt>
+                    <dd className="mt-0.5 break-all text-sm font-semibold text-red-600">{moeda.format(despesas)}</dd>
+                  </div>
+                  <div className="rounded-xl bg-slate-100 px-3 py-2.5 min-[380px]:px-2.5">
+                    <dt className="text-xs font-medium text-slate-600">Saldo</dt>
+                    <dd className={`mt-0.5 break-all text-sm font-semibold ${saldo < 0 ? 'text-red-700' : 'text-ink'}`}>
+                      {moeda.format(saldo)}
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+        )}
+
+        <dl className="grid grid-cols-1 gap-2 border-t-2 border-slate-200 bg-slate-50 p-4 min-[380px]:grid-cols-3 min-[380px]:gap-3 sm:p-5">
+          <div className="min-w-0">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Receitas totais</dt>
+            <dd className="mt-1 break-all font-semibold text-emerald-700">{moeda.format(totais.receitas)}</dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Despesas totais</dt>
+            <dd className="mt-1 break-all font-semibold text-red-600">{moeda.format(totais.despesas)}</dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Saldo total</dt>
+            <dd className={`mt-1 break-all font-semibold ${totais.saldo < 0 ? 'text-red-700' : 'text-ink'}`}>
+              {moeda.format(totais.saldo)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[720px] text-left">
           <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
             <tr>
@@ -134,4 +198,3 @@ export function TabelaTotais({ pessoas, transacoes, onExcluir }: TabelaTotaisPro
     </section>
   )
 }
-

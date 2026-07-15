@@ -35,12 +35,12 @@ export function FormPessoa({ onSubmit }: FormPessoaProps) {
   }
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
-      <div className="mb-6 flex items-center gap-3">
-        <span className="rounded-xl bg-brand-100 p-2.5 text-brand-700">
+    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:p-6">
+      <div className="mb-5 flex items-start gap-3 sm:mb-6 sm:items-center">
+        <span className="shrink-0 rounded-xl bg-brand-100 p-2.5 text-brand-700">
           <UserPlus size={20} aria-hidden="true" />
         </span>
-        <div>
+        <div className="min-w-0">
           <h2 className="font-semibold text-ink">Nova pessoa</h2>
           <p className="text-sm text-slate-500">Cadastre quem participa das contas.</p>
         </div>
@@ -50,7 +50,7 @@ export function FormPessoa({ onSubmit }: FormPessoaProps) {
         <label className="block text-sm font-medium text-slate-700">
           Nome
           <input
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-50"
+            className="mt-1.5 w-full min-w-0 rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-50"
             value={nome}
             onChange={(event) => setNome(event.target.value)}
             maxLength={120}
@@ -63,7 +63,7 @@ export function FormPessoa({ onSubmit }: FormPessoaProps) {
         <label className="block text-sm font-medium text-slate-700">
           Idade
           <input
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-50"
+            className="mt-1.5 w-full min-w-0 rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-50"
             type="number"
             value={idade}
             onChange={(event) => setIdade(event.target.value)}
@@ -87,4 +87,3 @@ export function FormPessoa({ onSubmit }: FormPessoaProps) {
     </section>
   )
 }
-

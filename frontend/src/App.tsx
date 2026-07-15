@@ -48,10 +48,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="min-h-screen overflow-x-hidden bg-canvas text-ink">
       <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-5 sm:px-6 lg:px-8">
-          <span className="rounded-xl bg-brand-600 p-2.5 text-white">
+        <div className="mx-auto flex w-full max-w-[1600px] items-center gap-3 px-4 py-4 sm:px-6 sm:py-5 lg:px-8 2xl:px-10">
+          <span className="shrink-0 rounded-xl bg-brand-600 p-2.5 text-white">
             <WalletCards size={24} aria-hidden="true" />
           </span>
           <div>
@@ -61,20 +61,20 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1600px] space-y-4 px-4 py-5 sm:space-y-6 sm:px-6 sm:py-8 lg:px-8 2xl:px-10 2xl:py-10">
         {erro && (
           <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
             {erro} Verifique se a API está em execução e tente recarregar a página.
           </div>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2 lg:gap-6">
           <FormPessoa onSubmit={cadastrarPessoa} />
           <FormTransacao pessoas={pessoas} onSubmit={cadastrarTransacao} />
         </div>
 
         {carregando ? (
-          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-slate-500 shadow-card">
+          <div className="rounded-2xl border border-slate-200 bg-white px-4 py-12 text-center text-slate-500 shadow-card sm:px-6">
             Carregando dados...
           </div>
         ) : (
@@ -84,4 +84,3 @@ export default function App() {
     </div>
   )
 }
-
